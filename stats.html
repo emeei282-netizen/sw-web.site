@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방문자 통계 | SW 스튜디오</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16181D">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#16181D;
+  --bg-2:#1B1E24;
+  --bg-3:#20242B;
+  --line:#2A2F38;
+  --line-2:#343A45;
+  --ink:#EDF0F5;
+  --ink-2:#C9D0DA;
+  --muted:#8E97A5;
+  --muted-2:#767F8D;
+  --accent:#5B8BD8;
+  --accent-2:#93B4E4;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(120% 60% at 50% -10%,rgba(91,139,216,.10),rgba(22,24,29,0) 62%),
+    var(--bg);
+  color:var(--ink-2);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  letter-spacing:-.012em;
+  font-weight:450;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all;
+}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 20px 56px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink)}
+.brand::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:1px}
+.back{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;transition:color .16s,border-color .16s}
+.back:hover{color:var(--ink);border-color:var(--line-2)}
+
+/* head */
+.head{padding:34px 0 26px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted-2)}
+.head h1{margin-top:8px;font-size:clamp(24px,6.4vw,32px);line-height:1.28;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+.head p{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.head p b{font-weight:600;color:var(--ink-2)}
+
+/* kpi */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:12px}
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0)) ,var(--bg-2);
+  border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+}
+.card--hi{border-color:rgba(91,139,216,.45);background:linear-gradient(180deg,rgba(91,139,216,.13),rgba(91,139,216,0)),var(--bg-2)}
+.k{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.005em}
+.num{margin-top:10px;display:flex;align-items:baseline;gap:4px}
+.num strong{
+  font-size:clamp(38px,10.5vw,52px);line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--ink);
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+}
+.num span{font-size:13px;color:var(--muted-2);font-weight:500}
+.d{display:block;margin-top:10px;font-size:11.5px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+
+/* section */
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-h h2{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.sec-h span{font-size:11.5px;color:var(--muted-2)}
+.panel{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:6px;height:132px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.col .v{font-size:11.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1}
+.bar{width:100%;max-width:38px;border-radius:5px 5px 3px 3px;background:var(--line-2);min-height:3px;transition:height .35s cubic-bezier(.2,.6,.2,1)}
+.col--on .bar{background:linear-gradient(180deg,var(--accent-2),var(--accent))}
+.col .d2{font-size:11px;color:var(--muted-2);line-height:1;white-space:nowrap;margin-top:2px}
+.col .d2 b{font-weight:600;color:var(--muted)}
+.col--on .d2 b{color:var(--accent-2)}
+
+/* refs */
+.refs{list-style:none;display:flex;flex-direction:column;gap:2px}
+.refs li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0}
+.refs li + li{border-top:1px solid rgba(42,47,56,.7)}
+.rk{font-size:11px;font-weight:700;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.rl{min-width:0}
+.rl .rn{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.rl .tag{font-size:10.5px;font-weight:600;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;letter-spacing:.01em}
+.rbar{margin-top:6px;height:4px;border-radius:99px;background:var(--bg-3);overflow:hidden}
+.rbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .4s cubic-bezier(.2,.6,.2,1)}
+.rv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv strong{display:block;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.rv span{display:block;font-size:11px;color:var(--muted-2);margin-top:2px}
+
+/* setting */
+.setting{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.setting .txt{min-width:0;flex:1 1 200px}
+.setting h2{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.setting p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.toggle{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:600;color:var(--ink-2);
+  background:var(--bg-3);border:1px solid var(--line-2);border-radius:999px;padding:9px 8px 9px 14px;
+  transition:border-color .16s,color .16s,background .16s;
+}
+.toggle:hover{border-color:var(--muted-2);color:var(--ink)}
+.toggle .track{position:relative;display:block;width:40px;height:22px;border-radius:99px;background:#39404B;transition:background .18s}
+.toggle .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#D6DBE4;transition:transform .18s cubic-bezier(.2,.6,.2,1),background .18s}
+.toggle[aria-pressed="true"]{border-color:rgba(91,139,216,.6);color:var(--ink)}
+.toggle[aria-pressed="true"] .track{background:var(--accent)}
+.toggle[aria-pressed="true"] .knob{transform:translateX(18px);background:#fff}
+
+/* foot */
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid rgba(42,47,56,.8);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted-2)}
+.foot .st{font-variant-numeric:tabular-nums}
+.err{display:none;margin-top:12px;font-size:12.5px;color:#E0A6A0;background:rgba(224,120,110,.08);border:1px solid rgba(224,120,110,.28);border-radius:10px;padding:9px 12px}
+.err.on{display:block}
+.skel{color:var(--muted-2)}
+@media (max-width:430px){
+  .panel{padding:16px 13px 12px}
+  .chart{height:120px;gap:4px}
+  .col .d2{font-size:10px}
+  .setting{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bar,.rbar i,.toggle .knob{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">SW STUDIO</div>
+    <a class="back" href="./">사이트로 →</a>
+  </div>
+
+  <div class="head">
+    <div class="eyebrow">비공개 페이지 · 검색 노출 없음</div>
+    <h1>방문자 통계</h1>
+    <p><b>한국 시간(Asia/Seoul)</b> 기준 · 같은 브라우저는 하루에 한 번만 집계됩니다.</p>
+  </div>
+
+  <div class="kpi">
+    <div class="card card--hi">
+      <span class="k">오늘 방문자</span>
+      <div class="num"><strong id="n-today" class="skel">—</strong><span>명</span></div>
+      <span class="d" id="d-today">오늘</span>
+    </div>
+    <div class="card">
+      <span class="k">누적 총 방문자</span>
+      <div class="num"><strong id="n-total" class="skel">—</strong><span>명</span></div>
+      <span class="d">집계 시작 이후 전체</span>
+    </div>
+  </div>
+
+  <div class="err" id="err">집계 서버에 연결하지 못했어요. 잠시 후 새로고침해 주세요.</div>
+
+  <section class="sec">
+    <div class="sec-h"><h2>최근 7일</h2><span>일별 방문자</span></div>
+    <div class="panel"><div class="chart" id="chart"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>유입 경로</h2><span id="ref-sum">집계 시작 이후</span></div>
+    <div class="panel"><ul class="refs" id="refs"></ul></div>
+  </section>
+
+  <section class="sec">
+    <div class="panel setting">
+      <div class="txt">
+        <h2>내 폰(브라우저) 방문 집계 제외</h2>
+        <p>켜두면 이 브라우저에서 들어온 방문은 숫자에 들어가지 않습니다. (이 브라우저에만 적용)</p>
+      </div>
+      <button class="toggle" id="ignore" type="button" aria-pressed="false">
+        <span id="ignore-label">꺼짐</span>
+        <span class="track"><span class="knob"></span></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>집계: abacus.jasoncameron.dev · sw-web-site-prod</span>
+    <span class="st" id="stamp">불러오는 중…</span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'sw-web-site-prod';
+  var API = 'https://abacus.jasoncameron.dev';
+  var WD = ['일','월','화','수','목','금','토'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function pad(n) { return ('0' + n).slice(-2); }
+
+  /* KST 기준 오늘 {y,m,d} */
+  function kstToday() {
+    try {
+      var p = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date()).reduce(function (o, x) { o[x.type] = x.value; return o; }, {});
+      if (p.year && p.month && p.day) return { y: +p.year, m: +p.month, d: +p.day };
+    } catch (e) {}
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+
+  function key(y, m, d) { return 'day-' + y + '-' + pad(m) + '-' + pad(d); }
+
+  function get(k) {
+    return fetch(API + '/get/' + NS + '/' + encodeURIComponent(k), {
+      mode: 'cors', cache: 'no-store', credentials: 'omit'
+    }).then(function (res) {
+      if (res.status === 404) return 0;          /* 아직 생성 안 된 키 = 0 */
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (j) {
+      var v = Number(j && j.value);
+      return isFinite(v) ? v : 0;
+    });
+  }
+
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+
+  /* ---- 최근 7일 (KST) ---- */
+  function lastDays() {
+    var t = kstToday();
+    var base = Date.UTC(t.y, t.m - 1, t.d);
+    var out = [];
+    for (var i = 6; i >= 0; i--) {
+      var dt = new Date(base - i * 86400000);
+      out.push({
+        y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(),
+        wd: WD[dt.getUTCDay()],
+        k: key(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate())
+      });
+    }
+    return out;
+  }
+
+  var REFS = [
+    { k: 'ref-soomgo', name: '숨고', tag: 'soomgo.com' },
+    { k: 'ref-naver',  name: '네이버', tag: 'naver.com' },
+    { k: 'ref-google', name: '구글', tag: 'google.com' },
+    { k: 'ref-direct', name: '직접 유입 · 기타', tag: '링크·북마크·기타' }
+  ];
+
+  function renderChart(days) {
+    var box = $('chart');
+    box.innerHTML = '';
+    var max = 1;
+    days.forEach(function (d) { if (d.v > max) max = d.v; });
+    days.forEach(function (d, i) {
+      var col = document.createElement('div');
+      col.className = 'col' + (i === days.length - 1 ? ' col--on' : '');
+      var pct = d.v > 0 ? Math.max(6, Math.round(d.v / max * 100)) : 0;
+      col.innerHTML =
+        '<span class="v">' + (d.v === null ? '—' : fmt(d.v)) + '</span>' +
+        '<span class="bar" style="height:' + (d.v > 0 ? pct : 0) + '%"></span>' +
+        '<span class="d2"><b>' + d.wd + '</b> ' + d.m + '/' + d.d + '</span>';
+      box.appendChild(col);
+    });
+  }
+
+  function renderRefs(list) {
+    var box = $('refs');
+    box.innerHTML = '';
+    var sum = 0;
+    list.forEach(function (r) { if (r.v) sum += r.v; });
+    list.forEach(function (r, i) {
+      var pct = sum > 0 ? Math.round(r.v / sum * 100) : 0;
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="rk">' + (i + 1) + '</span>' +
+        '<span class="rl">' +
+          '<span class="rn">' + r.name + '<span class="tag">' + r.tag + '</span></span>' +
+          '<span class="rbar"><i style="width:' + pct + '%"></i></span>' +
+        '</span>' +
+        '<span class="rv"><strong>' + (r.v === null ? '—' : fmt(r.v)) + '</strong><span>' + (sum > 0 ? pct + '%' : '0%') + '</span></span>';
+      box.appendChild(li);
+    });
+    $('ref-sum').textContent = sum > 0 ? '합계 ' + fmt(sum) + '명' : '집계 시작 이후';
+  }
+
+  function load() {
+    var days = lastDays();
+    var today = days[days.length - 1];
+    var jobs = [{ k: 'total' }].concat(days.map(function (d) { return { k: d.k }; }), REFS.map(function (r) { return { k: r.k }; }));
+
+    Promise.all(jobs.map(function (j) {
+      return get(j.k).then(function (v) { j.v = v; }).catch(function () { j.v = null; });
+    })).then(function () {
+      var failed = jobs.some(function (j) { return j.v === null; });
+      $('err').className = 'err' + (failed ? ' on' : '');
+
+      /* 오늘 / 누적 */
+      var totalV = jobs[0].v;
+      $('n-total').textContent = totalV === null ? '—' : fmt(totalV);
+      $('n-total').className = totalV === null ? 'skel' : '';
+
+      days.forEach(function (d, i) { d.v = jobs[1 + i].v; });
+      var tv = today.v;
+      $('n-today').textContent = tv === null ? '—' : fmt(tv);
+      $('n-today').className = tv === null ? 'skel' : '';
+      var t = kstToday();
+      $('d-today').textContent = t.y + '. ' + t.m + '. ' + t.d + ' (' + today.wd + ')';
+
+      var refs = REFS.map(function (r, i) { return { name: r.name, tag: r.tag, k: r.k, v: jobs[1 + days.length + i].v }; });
+
+      renderChart(days);
+      renderRefs(refs);
+
+      var now = new Date();
+      $('stamp').textContent = '마지막 확인 ' +
+        ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2) + ':' + ('0' + now.getSeconds()).slice(-2);
+    });
+  }
+
+  /* ---- 내 방문 제외 토글 ---- */
+  var btn = $('ignore');
+  function paintIgnore() {
+    var on = false;
+    try { on = localStorage.getItem('sw_ignore_visit') === '1'; } catch (e) {}
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('ignore-label').textContent = on ? '켜짐' : '꺼짐';
+  }
+  btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-pressed') === 'true';
+    try {
+      if (on) localStorage.removeItem('sw_ignore_visit');
+      else localStorage.setItem('sw_ignore_visit', '1');
+    } catch (e) {}
+    paintIgnore();
+  });
+  paintIgnore();
+
+  load();
+})();
+</script>
+</body>
+</html>
