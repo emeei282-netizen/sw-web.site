@@ -225,10 +225,15 @@ body{
 
   function key(y, m, d) { return 'day-' + y + '-' + pad(m) + '-' + pad(d); }
 
-  function read(k) {
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function read(k, retried) {
     return fetch(API + '/get/' + NS + '/' + encodeURIComponent(k), {
       mode: 'cors', cache: 'no-store', credentials: 'omit'
     }).then(function (res) {
+      if (res.status === 429 && !retried) {              /* 초당 요청 제한 → 잠시 뒤 1회 재시도 */
+        return wait(2600).then(function () { return read(k, true); });
+      }
       if (res.status === 404) return { missing: true };   /* 아직 생성 안 된 키 = 0 */
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
@@ -324,8 +329,11 @@ body{
     var today = days[days.length - 1];
     var jobs = [{ k: 'total' }].concat(days.map(function (d) { return { k: d.k }; }), REFS.map(function (r) { return { k: r.k }; }));
 
-    Promise.all(jobs.map(function (j) {
-      return get(j.k).then(function (v) { j.v = v; }).catch(function () { j.v = null; });
+    /* 초당 30회 제한(IP 기준)에 걸리지 않도록 조금씩 간격을 두고 조회 */
+    Promise.all(jobs.map(function (j, i) {
+      return wait(i * 200).then(function () {
+        return get(j.k);
+      }).then(function (v) { j.v = v; }).catch(function () { j.v = null; });
     })).then(function () {
       var failed = jobs.some(function (j) { return j.v === null; });
       $('err').className = 'err' + (failed ? ' on' : '');
