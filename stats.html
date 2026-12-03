@@ -225,14 +225,33 @@ body{
 
   function key(y, m, d) { return 'day-' + y + '-' + pad(m) + '-' + pad(d); }
 
-  function get(k) {
+  function read(k) {
     return fetch(API + '/get/' + NS + '/' + encodeURIComponent(k), {
       mode: 'cors', cache: 'no-store', credentials: 'omit'
     }).then(function (res) {
-      if (res.status === 404) return 0;          /* 아직 생성 안 된 키 = 0 */
+      if (res.status === 404) return { missing: true };   /* 아직 생성 안 된 키 = 0 */
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    }).then(function (j) {
+    });
+  }
+
+  /* 없는 키는 0으로 만들어 두고 읽는다 (다음부터 404 없이 바로 조회) */
+  function createZero(k) {
+    return fetch(API + '/create/' + NS + '/' + encodeURIComponent(k) + '?initializer=0', {
+      mode: 'no-cors', cache: 'no-store', credentials: 'omit'
+    }).then(function () {}, function () {});
+  }
+
+  function get(k) {
+    return read(k).then(function (j) {
+      if (j && j.missing) {
+        return createZero(k).then(function () {
+          return read(k).then(function (j2) {
+            var v = Number(j2 && j2.value);
+            return isFinite(v) ? v : 0;
+          }, function () { return 0; });
+        });
+      }
       var v = Number(j && j.value);
       return isFinite(v) ? v : 0;
     });
