@@ -125,28 +125,28 @@
         p.setAttribute('aria-hidden', on ? 'false' : 'true');
       });
       tabLinks.forEach(function (a) {
-        var on = a.getAttribute('href') === '#' + id;
+        var on = a.getAttribute('href') === '#' + id.replace(/^panel-/, '');
         a.classList.toggle('is-on', on);
         a.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       if (scroll) {
-        var panel = doc.getElementById(id);
-        if (!panel) return;
-        var y = panel.getBoundingClientRect().top + window.scrollY - hdH() - svcTabs.offsetHeight - 8;
+        var y = svcTabs.getBoundingClientRect().top + window.scrollY - hdH() - 1;
         if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
     function panelFromHash() {
       var h = (location.hash || '').replace('#', '');
-      return panelIds.indexOf(h) > -1 ? h : null;
+      if (!h) return null;
+      var id = 'panel-' + h;
+      return panelIds.indexOf(id) > -1 ? id : null;
     }
     tabLinks.forEach(function (a) {
       a.addEventListener('click', function (e) {
-        var id = (a.getAttribute('href') || '').slice(1);
-        if (panelIds.indexOf(id) === -1) return;
+        var slug = (a.getAttribute('href') || '').slice(1);
+        if (panelIds.indexOf('panel-' + slug) === -1) return;
         e.preventDefault();
-        activate(id, true);
-        history.replaceState(null, '', '#' + id);
+        activate('panel-' + slug, true);
+        history.replaceState(null, '', '#' + slug);
       });
     });
     window.addEventListener('hashchange', function () {
@@ -155,15 +155,10 @@
     });
     var initialPanel = panelFromHash();
     activate(initialPanel || panelIds[0], false);
+    /* deep link(#ppt 등)으로 들어오면 화면을 아래로 내리지 않고 맨 위에서 해당 탭만 연다 */
     if (initialPanel) {
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          var p = doc.getElementById(initialPanel);
-          if (!p) return;
-          var y = p.getBoundingClientRect().top + window.scrollY - hdH() - svcTabs.offsetHeight - 8;
-          window.scrollTo({ top: Math.max(0, y) });
-        }, 80);
-      });
+      window.scrollTo(0, 0);
+      window.addEventListener('load', function () { window.scrollTo(0, 0); });
     }
   }
 
