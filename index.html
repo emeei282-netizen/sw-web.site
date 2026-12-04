@@ -32,7 +32,7 @@
 <meta name="naver-site-verification" content="a62baab9cbc9a5cce2e467aafaf124cc7754856b">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261205b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,7 +63,8 @@
     "홈페이지 제작",
     "상세페이지 제작",
     "PPT 제작",
-    "명함 디자인·인쇄"
+    "명함 디자인·인쇄",
+    "청첩장 제작"
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -116,6 +117,18 @@
         "price": "38000",
         "priceCurrency": "KRW",
         "url": "https://sw-web.site/services.html#card"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "청첩장 제작",
+          "description": "모바일 청첩장부터 엽서형·접지형 카드와 봉투 인쇄까지 한 번에. 디자인과 인쇄를 함께 맞춥니다.",
+          "url": "https://sw-web.site/services.html#wedding"
+        },
+        "price": "30000",
+        "priceCurrency": "KRW",
+        "url": "https://sw-web.site/services.html#wedding"
       }
     ]
   }
@@ -159,6 +172,10 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <video class="hero-video" src="assets/video/hero-studio.mp4" poster="assets/video/hero-studio-poster.jpg" autoplay muted loop playsinline preload="metadata" tabindex="-1"></video>
+      <span class="hero-veil"></span>
+    </div>
     <div class="wrap">
       <div class="hero-top">
         <div class="hero-copy">
@@ -240,13 +257,14 @@
               <tr><th scope="col">서비스</th><th scope="col" class="term">기간</th><th scope="col" class="num">시작가</th></tr>
             </thead>
             <tbody>
-              <tr><td class="name">홈페이지 제작</td><td class="term">1~7일</td><td class="num">139,000원~</td></tr>
-              <tr><td class="name">상세페이지 제작</td><td class="term">3~5일</td><td class="num">119,000원~</td></tr>
-              <tr><td class="name">PPT 제작</td><td class="term">2~5일</td><td class="num">65,000원~</td></tr>
-              <tr><td class="name">명함 인쇄</td><td class="term">2~4일</td><td class="num">38,000원~</td></tr>
+              <tr class="prow"><td class="name"><a class="prow-link" href="services.html#homepage">홈페이지 제작<span class="prow-arrow" aria-hidden="true">→</span></a></td><td class="term">1~7일</td><td class="num">139,000원~</td></tr>
+              <tr class="prow"><td class="name"><a class="prow-link" href="services.html#detail">상세페이지 제작<span class="prow-arrow" aria-hidden="true">→</span></a></td><td class="term">3~5일</td><td class="num">119,000원~</td></tr>
+              <tr class="prow"><td class="name"><a class="prow-link" href="services.html#ppt">PPT 제작<span class="prow-arrow" aria-hidden="true">→</span></a></td><td class="term">2~5일</td><td class="num">65,000원~</td></tr>
+              <tr class="prow"><td class="name"><a class="prow-link" href="services.html#card">명함 인쇄<span class="prow-arrow" aria-hidden="true">→</span></a></td><td class="term">2~4일</td><td class="num">38,000원~</td></tr>
+              <tr class="prow"><td class="name"><a class="prow-link" href="services.html#wedding">청첩장 제작<span class="prow-arrow" aria-hidden="true">→</span></a></td><td class="term">1~5일</td><td class="num">30,000원~</td></tr>
             </tbody>
           </table>
-          <p class="cap">명함은 250매 38,000원, 500매 51,000원, 1,000매 88,000원입니다. 표시 금액은 기본 구성 기준이고 범위는 상담 때 확정합니다.</p>
+          <p class="cap">청첩장은 모바일 30,000원, 엽서형·봉투 200장 99,000원부터이고, 명함은 250매 38,000원, 500매 51,000원, 1,000매 88,000원입니다. 표시 금액은 기본 구성 기준이고 범위는 상담 때 확정합니다.</p>
           <div class="glance-more">
             <a class="link-arrow" href="services.html">서비스별 범위와 단가</a>
           </div>
@@ -326,7 +344,7 @@
         <div><dt>연락처</dt><dd><a href="tel:01075572830">010-7557-2830</a> (전화·문자)</dd></div>
         <div><dt>결제</dt><dd>크몽 에스크로 · 숨고페이 · 계좌이체</dd></div>
         <div><dt>답변</dt><dd>평일 기준, 확인하는 대로</dd></div>
-        <div><dt>범위</dt><dd>홈페이지 · 상세페이지 · PPT · 명함 인쇄</dd></div>
+        <div><dt>범위</dt><dd>홈페이지 · 상세페이지 · PPT · 명함 인쇄 · 청첩장</dd></div>
       </dl>
     </div>
   </section>
@@ -383,7 +401,7 @@
     <div class="ft-top">
       <div class="ft-brand">
         <b>SW 스튜디오</b>
-        <p>홈페이지 · 상세페이지 · PPT · 명함 인쇄<br>기획부터 인쇄 납품까지 직접 진행합니다.</p>
+        <p>홈페이지 · 상세페이지 · PPT · 명함 인쇄 · 청첩장<br>기획부터 인쇄 납품까지 직접 진행합니다.</p>
       </div>
       <div class="ft-col">
         <h3>서비스</h3>
@@ -392,6 +410,7 @@
           <li><a href="services.html#detail">상세페이지 제작</a></li>
           <li><a href="services.html#ppt">PPT 제작</a></li>
           <li><a href="services.html#card">명함 디자인 + 인쇄</a></li>
+          <li><a href="services.html#wedding">청첩장 제작</a></li>
         </ul>
       </div>
       <div class="ft-col">
@@ -415,11 +434,11 @@
     </div>
     <div class="ft-bot">
       <span>© 2026 SW 스튜디오</span>
-      <span>홈페이지 · 상세페이지 · PPT · 명함·인쇄</span>
+      <span>홈페이지 · 상세페이지 · PPT · 명함·인쇄 · 청첩장</span>
     </div>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=20261205b" defer></script>
 <script src="assets/analytics.js" defer></script>
 </body>
 </html>

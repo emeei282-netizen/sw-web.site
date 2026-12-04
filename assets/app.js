@@ -71,6 +71,28 @@
   }
 
 
+  /* ---------- hero video: autoplay guard ---------- */
+  var heroVideo = doc.querySelector('.hero-video');
+  if (heroVideo) {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else {
+      heroVideo.muted = true;
+      heroVideo.setAttribute('muted', '');
+      var playHero = function () {
+        var pr = heroVideo.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      };
+      playHero();
+      heroVideo.addEventListener('canplay', playHero);
+      doc.addEventListener('visibilitychange', function () {
+        if (!doc.hidden && heroVideo.paused) playHero();
+      });
+    }
+  }
+
   /* ---------- services tabs (one service at a time, hash-linked) ---------- */
   var svcTabs = doc.getElementById('svcTabs');
   if (svcTabs) {
