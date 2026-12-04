@@ -498,8 +498,11 @@ fieldset.field{border:0}
   .ptable th.term{display:none}
   .subhero .h1{font-size:clamp(24px,6.6vw,30px)}
   .subhero-facts dd{font-size:15.5px}
-  .svc-tabs a{padding:13px 12px 11px;font-size:14px}
+  .svc-tabs a{padding:13px 11px 11px;font-size:14px}
+  .svc-tabs .tab-x{display:none}
+  .svc-tabs ul{gap:0}
   .svc-facts{grid-template-columns:1fr 1fr}
+  .svc-tabs a{padding:12px 9px 10px;font-size:13.5px}
   .svc-facts div{border-bottom:1px solid var(--line)}
   .svc-facts div:nth-child(2n){border-right:0}
   .svc-facts div:nth-last-child(-n+2){border-bottom:0}
