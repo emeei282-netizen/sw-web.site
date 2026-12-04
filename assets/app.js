@@ -124,6 +124,12 @@
         cards.forEach(function (c) {
           c.hidden = key !== 'all' && c.getAttribute('data-cat') !== key;
         });
+        doc.querySelectorAll('.works').forEach(function (g) {
+          var note = g.nextElementSibling;
+          if (!note || !note.classList.contains('works-note')) return;
+          var any = [].slice.call(g.children).some(function (c) { return !c.hidden; });
+          note.hidden = !any;
+        });
       });
     });
     filters[0].click();
