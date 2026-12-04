@@ -333,6 +333,9 @@ body.menu-open .mnav{opacity:1;visibility:visible}
 .work .wcap p a{border-bottom:1px solid var(--line-2);color:var(--ink-2)}
 .work .wcap p a:hover{color:var(--ink);border-color:var(--muted)}
 .work[hidden]{display:none}
+.work button.fr.fr--sq{aspect-ratio:1/1}
+.work button.fr.fr--sq img{object-position:center}
+#cardset:not(:has(.work:not([hidden]))){display:none}
 .works-note{margin-top:clamp(22px,2.8vw,32px);font-size:14px;line-height:1.75;color:var(--muted-2);max-width:980px}
 .works-note b{color:var(--ink-2);font-weight:600}
 
