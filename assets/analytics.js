@@ -1,7 +1,8 @@
 /* =========================================================
    SW 스튜디오 — 방문자 집계 (화면 표시 없음)
    abacus.jasoncameron.dev · 네임스페이스 sw-web-site-prod
-   집계 키: total, day-YYYY-MM-DD(KST), ref-soomgo/naver/google/direct
+   집계 키: total, day-YYYY-MM-DD(KST)
+   유입: ref-threads / ref-kmong / ref-soomgo / ref-naver / ref-google / ref-direct
    ========================================================= */
 (function () {
   'use strict';
@@ -54,13 +55,30 @@
   } catch (e) { /* 저장소 차단 시 중복 가능하지만 집계는 유지 */ }
 
   /* --- 유입 경로 --- */
-  var ref = '';
-  try { ref = document.referrer || ''; } catch (e) {}
-  var r = ref.toLowerCase();
-  var refKey = 'ref-direct';              /* 직접 유입 / 기타 */
-  if (r.indexOf('soomgo') > -1) refKey = 'ref-soomgo';
-  else if (r.indexOf('naver') > -1) refKey = 'ref-naver';
-  else if (r.indexOf('google') > -1) refKey = 'ref-google';
+  var refKey = '';
+
+  /* 1) 링크에 붙은 유입 파라미터(?src= 또는 ?utm_source=)를 먼저 확인 */
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var src = (qs.get('src') || qs.get('utm_source') || '').toLowerCase().replace(/\s+/g, '');
+    if (src === 'threads' || src === 'th') refKey = 'ref-threads';
+    else if (src === 'kmong' || src === 'km') refKey = 'ref-kmong';
+    else if (src === 'soomgo' || src === 'sg') refKey = 'ref-soomgo';
+    else if (src === 'naver') refKey = 'ref-naver';
+    else if (src === 'google') refKey = 'ref-google';
+  } catch (e) { /* 파라미터를 못 읽으면 referrer로 판별 */ }
+
+  /* 2) 파라미터가 없으면 document.referrer 확인 */
+  if (!refKey) {
+    var r = '';
+    try { r = (document.referrer || '').toLowerCase(); } catch (e) {}
+    if (/threads\.(net|com)/.test(r)) refKey = 'ref-threads';
+    else if (r.indexOf('kmong.com') > -1) refKey = 'ref-kmong';
+    else if (r.indexOf('soomgo.com') > -1) refKey = 'ref-soomgo';
+    else if (r.indexOf('naver.com') > -1) refKey = 'ref-naver';
+    else if (r.indexOf('google.') > -1) refKey = 'ref-google';
+    else refKey = 'ref-direct';           /* 직접 유입 / 기타 */
+  }
 
   /* --- 집계 --- */
   hit('total');
