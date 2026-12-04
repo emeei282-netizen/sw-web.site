@@ -161,6 +161,12 @@
         catGroups.forEach(function (g) {
           g.hidden = key !== 'all' && g.getAttribute('data-catgroup') !== key;
         });
+        var shownBlocks = catGroups.filter(function (g) {
+          return !g.hidden && g.classList.contains('cat-block');
+        });
+        shownBlocks.forEach(function (g, i) {
+          g.classList.toggle('is-first', i === 0);
+        });
         doc.querySelectorAll('.works').forEach(function (g) {
           var note = g.nextElementSibling;
           if (!note || !note.classList.contains('works-note')) return;
