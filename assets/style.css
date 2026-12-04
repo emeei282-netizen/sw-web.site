@@ -118,6 +118,23 @@ body.menu-open .mnav{opacity:1;visibility:visible}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(40px,5.5vw,68px) 0 clamp(32px,4vw,48px);border-bottom:1px solid var(--line)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy,.hero-work{min-width:0}
+.hero-work{display:grid;gap:10px}
+.hframe{display:block;border:1px solid var(--line);background:var(--bg-3);transition:border-color .2s}
+.hframe:hover{border-color:var(--line-2)}
+.hframe-bar{display:flex;align-items:center;height:27px;padding:0 11px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.hframe-url{font-size:11.5px;font-weight:500;color:var(--muted-2);letter-spacing:.01em}
+.hframe-shot{display:block;aspect-ratio:5/2;overflow:hidden;background:#F3F2EE}
+.hframe-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s var(--ease)}
+.hframe:hover .hframe-shot img{transform:scale(1.012)}
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hcard{display:block;border:1px solid var(--line);background:var(--bg-3);transition:border-color .2s}
+.hcard:hover{border-color:var(--line-2)}
+.hcard-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--bg-3)}
+.hcard-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.hcard:hover .hcard-ph img{transform:scale(1.02)}
+.hcard-meta{display:block;padding:6px 8px 7px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4;font-weight:500;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .h1{max-width:900px}
 .hero-lede{margin-top:20px;max-width:660px;font-size:17px;color:var(--muted);line-height:1.8}
 .hero-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -396,6 +413,7 @@ fieldset.field{border:0}
   .nav{display:none}
   .hd-right .hd-tel{display:none}
   .burger{display:block}
+  .hero-top{grid-template-columns:1fr;align-items:start;gap:26px}
   .hero-facts{grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
   .hero-facts li{padding:14px 0 0;border-left:0 !important}
   .hero-facts li + li{padding-left:0}
@@ -433,6 +451,12 @@ fieldset.field{border:0}
   .hd-right .btn{display:none}
   .hero .h1{font-size:clamp(26px,7.4vw,32px)}
   .hero-lede{font-size:16px}
+  .hero-top{gap:22px}
+  .hero-work{gap:6px}
+  .hframe-bar{height:23px;padding:0 8px}
+  .hframe-url{font-size:10.5px}
+  .hcards{gap:6px}
+  .hcard-meta{padding:5px 6px 6px;font-size:11px}
   .hero-facts{grid-template-columns:1fr 1fr;gap:0}
   .hero-facts b{font-size:14.5px}
   .hero-facts span{font-size:13px}
