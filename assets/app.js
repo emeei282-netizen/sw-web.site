@@ -71,42 +71,65 @@
   }
 
 
-  /* ---------- hero video: autoplay + loop guard ---------- */
+  /* ---------- hero background: animated WebP always moves, video takes over only when it really plays ---------- */
+  var heroBg = doc.querySelector('.hero-bg');
   var heroVideo = doc.querySelector('.hero-video');
-  if (heroVideo) {
+  if (heroVideo && heroBg) {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var playHero = function () {
-      heroVideo.muted = true;
-      var pr = heroVideo.play();
-      if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+    var isSmall = function () { return window.matchMedia('(max-width: 768px)').matches; };
+    var videoWanted = false;
+
+    var showWebp = function () {
+      heroBg.classList.remove('video-on');
     };
-    heroVideo.addEventListener('ended', function () {
-      heroVideo.currentTime = 0;
-      playHero();
-    });
-    if (reduceMotion) {
-      heroVideo.removeAttribute('autoplay');
-      heroVideo.removeAttribute('loop');
-      heroVideo.pause();
-    } else {
+    var playHero = function () {
+      if (!videoWanted) return;
       heroVideo.muted = true;
       heroVideo.setAttribute('muted', '');
+      var pr = heroVideo.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(function () { showWebp(); });
+    };
+    var useVideo = function () {
+      if (reduceMotion || isSmall()) { showWebp(); return; }
+      if (videoWanted) { playHero(); return; }
+      var src = heroVideo.getAttribute('data-src');
+      if (!src) return;
+      videoWanted = true;
+      heroVideo.src = src;
+      heroVideo.load();
       playHero();
-      heroVideo.addEventListener('loadeddata', playHero);
-      heroVideo.addEventListener('canplay', playHero);
-      doc.addEventListener('DOMContentLoaded', playHero);
-      if (doc.readyState !== 'loading') playHero();
-      var resumeHero = function () {
-        if (heroVideo.paused) playHero();
-        doc.removeEventListener('touchstart', resumeHero);
-        doc.removeEventListener('click', resumeHero);
-      };
-      doc.addEventListener('touchstart', resumeHero, { passive: true });
-      doc.addEventListener('click', resumeHero);
-      doc.addEventListener('visibilitychange', function () {
-        if (!doc.hidden && heroVideo.paused) playHero();
-      });
-    }
+    };
+    var dropVideo = function () {
+      showWebp();
+      if (!videoWanted) return;
+      videoWanted = false;
+      heroVideo.pause();
+      heroVideo.removeAttribute('src');
+      heroVideo.load();
+    };
+
+    /* only reveal the video once frames are actually running */
+    heroVideo.addEventListener('playing', function () {
+      if (videoWanted) heroBg.classList.add('video-on');
+    });
+    heroVideo.addEventListener('pause', function () {
+      if (doc.hidden) return;
+      showWebp();
+      if (videoWanted) playHero();
+    });
+    heroVideo.addEventListener('error', showWebp);
+    heroVideo.addEventListener('stalled', function () { if (heroVideo.readyState < 3) showWebp(); });
+
+    useVideo();
+
+    /* a phone saved its battery/data and silently paused the video: leave the animation to the WebP */
+    doc.addEventListener('visibilitychange', function () {
+      if (doc.hidden) return;
+      if (videoWanted && heroVideo.paused) playHero();
+    });
+    window.addEventListener('resize', function () {
+      if (isSmall() || reduceMotion) dropVideo(); else useVideo();
+    });
   }
 
   /* ---------- services tabs (one service at a time, hash-linked) ---------- */
