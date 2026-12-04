@@ -71,22 +71,38 @@
   }
 
 
-  /* ---------- hero video: autoplay guard ---------- */
+  /* ---------- hero video: autoplay + loop guard ---------- */
   var heroVideo = doc.querySelector('.hero-video');
   if (heroVideo) {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playHero = function () {
+      heroVideo.muted = true;
+      var pr = heroVideo.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+    };
+    heroVideo.addEventListener('ended', function () {
+      heroVideo.currentTime = 0;
+      playHero();
+    });
     if (reduceMotion) {
       heroVideo.removeAttribute('autoplay');
+      heroVideo.removeAttribute('loop');
       heroVideo.pause();
     } else {
       heroVideo.muted = true;
       heroVideo.setAttribute('muted', '');
-      var playHero = function () {
-        var pr = heroVideo.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
-      };
       playHero();
+      heroVideo.addEventListener('loadeddata', playHero);
       heroVideo.addEventListener('canplay', playHero);
+      doc.addEventListener('DOMContentLoaded', playHero);
+      if (doc.readyState !== 'loading') playHero();
+      var resumeHero = function () {
+        if (heroVideo.paused) playHero();
+        doc.removeEventListener('touchstart', resumeHero);
+        doc.removeEventListener('click', resumeHero);
+      };
+      doc.addEventListener('touchstart', resumeHero, { passive: true });
+      doc.addEventListener('click', resumeHero);
       doc.addEventListener('visibilitychange', function () {
         if (!doc.hidden && heroVideo.paused) playHero();
       });
