@@ -172,9 +172,24 @@
         history.replaceState(null, '', '#' + slug);
       });
     });
+    /* 푸터 등에서 services.html#hash 로 들어오면 탭 전환 후 맨 위로 올린다 */
     window.addEventListener('hashchange', function () {
       var h = panelFromHash();
-      if (h) activate(h, false);
+      if (!h) return;
+      activate(h, false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    /* 현재 페이지가 services.html 이면 푸터 서비스 링크도 같은 탭/다른 탭 모두 위로 */
+    var onServicesPage = /(^|\/)services(\.html)?$/.test(location.pathname);
+    doc.querySelectorAll('.ft a[href*="services.html#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var slug = (a.getAttribute('href') || '').split('#')[1] || '';
+        if (!onServicesPage || panelIds.indexOf('panel-' + slug) === -1) return;
+        e.preventDefault();
+        activate('panel-' + slug, false);
+        if (location.hash !== '#' + slug) history.replaceState(null, '', '#' + slug);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
     var initialPanel = panelFromHash();
     activate(initialPanel || panelIds[0], false);
