@@ -669,11 +669,37 @@
     return out;
   }
 
+  /* 원본 문자열 안에서 같은 마크업이 여러 번(예: 헤더·모바일 메뉴 링크) 나와도
+     문서 순서(occurrence index)로 정확한 위치를 찾아냅니다. */
+  function indexByOuterHTML(doc) {
+    var map = new Map();
+    var all = doc.body.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var h = all[i].outerHTML;
+      var arr = map.get(h);
+      if (!arr) { arr = []; map.set(h, arr); }
+      arr.push(all[i]);
+    }
+    return map;
+  }
+
+  function locateNth(src, needle, nth, from) {
+    var pos = from || 0, at = -1;
+    for (var k = 0; k <= nth; k++) {
+      at = src.indexOf(needle, pos);
+      if (at < 0) return -1;
+      pos = at + 1;
+    }
+    return at;
+  }
+
   function mergeIntoSource(src) {
     var doc = new DOMParser().parseFromString(src, 'text/html');
     if (!doc || !doc.body) throw new Error('원본 HTML을 읽지 못했습니다.');
 
     var roundTrip = serializeDoc(doc, src) === src;
+    var bodyStart = Math.max(0, src.search(/<body[^>]*>/i));
+    var byHTML = roundTrip ? null : indexByOuterHTML(doc);
 
     var list = Object.keys(changes).map(function (k) { return changes[k]; })
       .filter(function (r) { return r.newHTML !== r.oldHTML; });
@@ -684,10 +710,11 @@
     });
 
     var applied = [];
-    var edits = [];
+    var items = [];
     var skipped = [];
     var covered = 0;
 
+    /* 1) 위치 확인과 같은 마크업 순번 계산 (문서를 바꾸기 전에) */
     list.forEach(function (rec) {
       for (var i = 0; i < applied.length; i++) {
         if (isPrefix(applied[i], rec.path)) { covered++; return; }
@@ -698,19 +725,37 @@
         return;
       }
       var before = node.outerHTML;
-      node.innerHTML = rec.newHTML;
-      var after = node.outerHTML;
-
-      if (!roundTrip) {
-        var at = src.indexOf(before);
-        if (at < 0 || src.indexOf(before, at + 1) >= 0) {
+      var nth = 0;
+      if (byHTML) {
+        var arr = byHTML.get(before) || [];
+        nth = arr.indexOf(node);
+        if (nth < 0) {
           skipped.push({ path: rec.path, reason: 'locate', text: rec.newHTML.slice(0, 40) });
           return;
         }
-        edits.push({ start: at, end: at + before.length, text: after });
       }
       applied.push(rec.path);
+      items.push({ rec: rec, node: node, before: before, nth: nth });
     });
+
+    /* 2) 원본 DOM에 내용 적용 */
+    items.forEach(function (it) {
+      it.node.innerHTML = it.rec.newHTML;
+      it.after = it.node.outerHTML;
+    });
+
+    /* 3) 원본 문자열에 반영 */
+    var edits = [];
+    if (!roundTrip) {
+      items.forEach(function (it) {
+        var at = locateNth(src, it.before, it.nth, bodyStart);
+        if (at < 0) {
+          skipped.push({ path: it.rec.path, reason: 'locate', text: it.rec.newHTML.slice(0, 40) });
+          return;
+        }
+        edits.push({ start: at, end: at + it.before.length, text: it.after });
+      });
+    }
 
     if (skipped.length) {
       var err = new Error('원본에서 수정 위치 ' + skipped.length + '곳을 찾지 못했습니다. 새로고침 후 다시 시도해 주세요.');
@@ -728,11 +773,19 @@
         var ed = edits[e];
         text = text.slice(0, ed.start) + ed.text + text.slice(ed.end);
       }
+
+      /* 4) 결과 검증: 다시 파싱했을 때 의도한 문서와 같은지 확인 */
+      var check = new DOMParser().parseFromString(text, 'text/html');
+      if (serializeDoc(check, src) !== serializeDoc(doc, src)) {
+        var verr = new Error('원본 반영 결과가 예상과 달라 저장을 중단했습니다.');
+        verr.verify = true;
+        throw verr;
+      }
     }
 
     return {
       text: text,
-      applied: applied.length,
+      applied: items.length,
       covered: covered,
       skipped: skipped,
       roundTrip: roundTrip
