@@ -224,8 +224,8 @@
      스타일 · 툴바 · 토스트 · 모달
      ============================================================ */
   var CSS = [
-    'html.sw-ed-on{scroll-padding-bottom:120px}',
-    'html.sw-ed-on body{padding-bottom:96px}',
+    'html.sw-ed-on{scroll-padding-bottom:120px;touch-action:manipulation}',
+    'html.sw-ed-on body{padding-bottom:96px;touch-action:manipulation}',
 
     '.sw-ed-hover{outline:1px dashed rgba(91,139,216,.55)!important;outline-offset:2px;cursor:text}',
     '.sw-ed-active{outline:1px solid #5B8BD8!important;outline-offset:2px;background:rgba(91,139,216,.06);cursor:text;border-radius:2px}',
@@ -970,8 +970,6 @@
         });
     },
     residue: hasResidue,
-    token: getToken,
-    setToken: setToken,
     /* 개발·검증용 (편집 모드에서만) */
     dev: {
       begin: function (sel) {
