@@ -969,6 +969,19 @@
         return editingEl === n;
       },
       finish: finishEdit,
+      type: function (sel, html) {
+        var n = typeof sel === 'string' ? document.querySelector(sel) : sel;
+        if (!n) return false;
+        if (editingEl) finishEdit();
+        beginEdit(n);
+        if (!editingEl) return false;
+        n.innerHTML = html;
+        finishEdit();
+        return true;
+      },
+      source: function () {
+        return fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); });
+      },
       page: function () { return FILE; }
     }
   };
