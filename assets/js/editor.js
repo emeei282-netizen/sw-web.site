@@ -959,6 +959,17 @@
     },
     residue: hasResidue,
     token: getToken,
-    setToken: setToken
+    setToken: setToken,
+    /* 개발·검증용 (편집 모드에서만) */
+    dev: {
+      begin: function (sel) {
+        var n = typeof sel === 'string' ? document.querySelector(sel) : sel;
+        if (!n) return false;
+        beginEdit(n);
+        return editingEl === n;
+      },
+      finish: finishEdit,
+      page: function () { return FILE; }
+    }
   };
 })();
