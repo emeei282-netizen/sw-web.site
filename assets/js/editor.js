@@ -724,6 +724,12 @@
         skipped.push({ path: rec.path, reason: 'path', text: rec.newHTML.slice(0, 40) });
         return;
       }
+      /* 화면의 현재 내용을 기준으로 반영 (안쪽 항목을 나중에 고친 경우도 최신 상태 반영) */
+      var live = resolvePath(document.body, rec.path);
+      if (live && live.tagName.toLowerCase() === rec.tag) {
+        var liveHTML = cleanHTML(live);
+        if (liveHTML !== rec.oldHTML) rec.newHTML = liveHTML;
+      }
       var before = node.outerHTML;
       var nth = 0;
       if (byHTML) {
