@@ -663,9 +663,17 @@
   /* ============================================================
      원본 HTML에 반영 (편집기 잔재 없이)
      ============================================================ */
+  function serializeDoc(doc, like) {
+    var out = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    if (/\n$/.test(like)) out += '\n';
+    return out;
+  }
+
   function mergeIntoSource(src) {
     var doc = new DOMParser().parseFromString(src, 'text/html');
     if (!doc || !doc.body) throw new Error('원본 HTML을 읽지 못했습니다.');
+
+    var roundTrip = serializeDoc(doc, src) === src;
 
     var list = Object.keys(changes).map(function (k) { return changes[k]; })
       .filter(function (r) { return r.newHTML !== r.oldHTML; });
@@ -686,19 +694,21 @@
       }
       var node = resolvePath(doc.body, rec.path);
       if (!node || node.tagName.toLowerCase() !== rec.tag) {
-        skipped.push({ path: rec.path, reason: 'path' });
+        skipped.push({ path: rec.path, reason: 'path', text: rec.newHTML.slice(0, 40) });
         return;
       }
       var before = node.outerHTML;
       node.innerHTML = rec.newHTML;
       var after = node.outerHTML;
 
-      var at = src.indexOf(before);
-      if (at < 0 || src.indexOf(before, at + 1) >= 0) {
-        skipped.push({ path: rec.path, reason: 'locate' });
-        return;
+      if (!roundTrip) {
+        var at = src.indexOf(before);
+        if (at < 0 || src.indexOf(before, at + 1) >= 0) {
+          skipped.push({ path: rec.path, reason: 'locate', text: rec.newHTML.slice(0, 40) });
+          return;
+        }
+        edits.push({ start: at, end: at + before.length, text: after });
       }
-      edits.push({ start: at, end: at + before.length, text: after });
       applied.push(rec.path);
     });
 
@@ -708,18 +718,24 @@
       throw err;
     }
 
-    edits.sort(function (a, b) { return b.start - a.start; });
-    var text = src;
-    for (var e = 0; e < edits.length; e++) {
-      var ed = edits[e];
-      text = text.slice(0, ed.start) + ed.text + text.slice(ed.end);
+    var text;
+    if (roundTrip) {
+      text = serializeDoc(doc, src);
+    } else {
+      edits.sort(function (a, b) { return b.start - a.start; });
+      text = src;
+      for (var e = 0; e < edits.length; e++) {
+        var ed = edits[e];
+        text = text.slice(0, ed.start) + ed.text + text.slice(ed.end);
+      }
     }
 
     return {
       text: text,
-      applied: edits.length,
+      applied: applied.length,
       covered: covered,
-      skipped: skipped
+      skipped: skipped,
+      roundTrip: roundTrip
     };
   }
 
@@ -861,6 +877,7 @@
         .then(function (r) { return r.text(); })
         .then(function (src) {
           var doc = new DOMParser().parseFromString(src, 'text/html');
+          var ser = serializeDoc(doc, src);
           var targets = document.querySelectorAll(SEL);
           var total = 0, bad = [];
           for (var i = 0; i < targets.length; i++) {
@@ -868,19 +885,23 @@
             if (!isEditable(t)) continue;
             total++;
             var p = pathOf(t);
-            if (!p) { bad.push({ reason: 'path', tag: t.tagName, text: t.textContent.slice(0, 40) }); continue; }
+            if (!p) { bad.push({ reason: 'path', tag: t.tagName, text: t.textContent.slice(0, 24) }); continue; }
             var node = resolvePath(doc.body, p);
             if (!node || node.tagName !== t.tagName) {
-              bad.push({ reason: 'resolve', tag: t.tagName, text: t.textContent.slice(0, 40) });
+              bad.push({ reason: 'resolve', tag: t.tagName, text: t.textContent.slice(0, 24) });
               continue;
             }
-            var outer = node.outerHTML;
-            var at = src.indexOf(outer);
-            if (at < 0 || src.indexOf(outer, at + 1) >= 0) {
-              bad.push({ reason: 'locate', tag: t.tagName, text: t.textContent.slice(0, 40) });
+            if (node.innerHTML !== t.innerHTML) {
+              bad.push({ reason: 'text', tag: t.tagName, text: t.textContent.slice(0, 24) });
             }
           }
-          return { total: total, bad: bad };
+          var firstDiff = null;
+          if (ser !== src) {
+            var n = Math.min(ser.length, src.length), k = 0;
+            while (k < n && ser.charCodeAt(k) === src.charCodeAt(k)) k++;
+            firstDiff = { at: k, src: src.slice(Math.max(0, k - 30), k + 60), ser: ser.slice(Math.max(0, k - 30), k + 60) };
+          }
+          return { total: total, bad: bad, roundTrip: ser === src, lenSrc: src.length, lenSer: ser.length, firstDiff: firstDiff };
         });
     },
     residue: hasResidue,
