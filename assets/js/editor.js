@@ -981,6 +981,12 @@
         return editingEl === n;
       },
       finish: finishEdit,
+      dbl: function (sel) {
+        var n = typeof sel === 'string' ? document.querySelector(sel) : sel;
+        if (!n) return false;
+        n.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, view: window }));
+        return editingEl === n;
+      },
       type: function (sel, html) {
         var n = typeof sel === 'string' ? document.querySelector(sel) : sel;
         if (!n) return false;
