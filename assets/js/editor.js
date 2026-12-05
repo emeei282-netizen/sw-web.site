@@ -159,7 +159,13 @@
   function isJunkAttr(name, value) {
     if (ATTR_SKIP[name]) return true;
     if (name.indexOf('data-sw') === 0) return true;
-    if (name === 'class' && /(^|\s)sw-ed/.test(value)) return true;
+    if (name === 'class') {
+      var v = String(value).trim();
+      if (!v) return true;
+      if (/(^|\s)sw-ed/.test(v)) return true;
+      return false;
+    }
+    if (name === 'style' && !String(value).trim()) return true;
     return false;
   }
 
