@@ -82,16 +82,11 @@
   /* ── filmography ── */
   .group-head{display:flex; align-items:center; gap:10px; margin:34px 0 4px; font-size:12px; font-weight:700; letter-spacing:.18em; color:var(--accent)}
   .group-head::after{content:""; flex:1; height:1px; background:var(--line)}
-  .row{display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:baseline; padding:16px 2px; border-bottom:1px solid var(--line)}
-  .row .t{font-size:16px; font-weight:700; letter-spacing:-0.02em}
-  .row .t small{display:block; font-size:12px; font-weight:500; color:var(--muted); margin-top:4px; letter-spacing:.01em}
+  .row{display:grid; grid-template-columns:1fr; gap:4px; align-items:baseline; padding:15px 2px; border-bottom:1px solid var(--line)}
+  .row .t{font-size:16px; font-weight:700; letter-spacing:-0.02em; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .row .t small{font-size:13px; font-weight:500; color:var(--muted); letter-spacing:.01em}
   .row .r{font-size:13px; color:var(--muted); font-weight:500; text-align:right; white-space:nowrap}
   .chip{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.12em; color:var(--accent); border:1px solid rgba(200,109,81,.4); border-radius:4px; padding:2px 6px; margin-right:8px; vertical-align:2px}
-  @media(min-width:820px){
-    .row{grid-template-columns:1fr auto auto; gap:24px}
-    .row .t{display:flex; align-items:baseline; gap:10px}
-    .row .t small{display:inline; margin:0}
-  }
 
   /* ── stills ── */
   .work{margin-top:40px}
@@ -100,12 +95,12 @@
   .work-head p{margin:0; font-size:13px; color:var(--muted)}
   .strip{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; margin:0 -20px; padding-inline:20px}
   .strip::-webkit-scrollbar{display:none}
-  @media(min-width:820px){ .strip{margin:0; padding-inline:0; flex-wrap:wrap; gap:12px} }
+  @media(min-width:820px){ .strip{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; overflow:visible; padding-inline:0; margin:0} }
   .shot{flex:0 0 auto; width:min(80vw,420px); scroll-snap-align:start; cursor:zoom-in; border-radius:12px; overflow:hidden; position:relative; background:#EFEEEA; border:0; padding:0}
-  .shot img{width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .4s ease}
+  .shot img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; transition:transform .4s ease}
   .shot:hover img{transform:scale(1.03)}
   .ramen .shot{width:min(80vw,560px)}
-  @media(min-width:820px){ .shot{width:340px} .ramen .shot{width:520px} }
+  @media(min-width:820px){ .shot{width:100%} .ramen .strip{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))} }
 
   /* ── photos ── */
   .grid4{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:26px}
@@ -185,20 +180,20 @@
     </div>
 
     <div class="group-head">DRAMA</div>
-    <div class="row"><div class="t"><span><span class="chip">MBC</span>유부녀킬러</span><small>조연 · 권율 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">tvN</span>궁전랜드</span><small>오프닝 아이</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">NETFLIX</span>퍼스트닥터</span><small>나은 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">tvN</span>내일도 출근</span><small>5세 여자아이 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">tvN</span>O’PENing 하우스키퍼</span><small>주인공 현남 딸 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">NETFLIX</span>꿀알바</span><small>조준섭 딸 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">JTBC</span>러브미</span><small>4세 쌍둥이 딸 · 이연 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">SBS</span>오늘부터 인간입니다만</span><small>보육원 아이 · 소정 역</small></div><div class="r">드라마</div></div>
-    <div class="row"><div class="t"><span><span class="chip">국토교통부</span>교통약자 인식개선 웹드라마 「하람」</span><small>하람 역</small></div><div class="r">웹드라마</div></div>
+    <div class="row"><div class="t"><span><span class="chip">MBC</span>유부녀킬러</span><small>조연 · 권율 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">tvN</span>궁전랜드</span><small>오프닝 아이</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">NETFLIX</span>퍼스트닥터</span><small>나은 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">tvN</span>내일도 출근</span><small>5세 여자아이 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">tvN</span>O’PENing 하우스키퍼</span><small>주인공 현남 딸 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">NETFLIX</span>꿀알바</span><small>조준섭 딸 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">JTBC</span>러브미</span><small>4세 쌍둥이 딸 · 이연 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">SBS</span>오늘부터 인간입니다만</span><small>보육원 아이 · 소정 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">국토교통부</span>교통약자 인식개선 웹드라마 「하람」</span><small>하람 역</small></div></div>
 
     <div class="group-head">FILM</div>
-    <div class="row"><div class="t"><span><span class="chip">농심</span>라면이 떨어지면</span><small>40주년 단편영화 · 주연 아인 역</small></div><div class="r">단편영화</div></div>
-    <div class="row"><div class="t"><span><span class="chip">INDIE</span>kpop: 블루오션</span><small>조연 · 별이 역</small></div><div class="r">독립영화</div></div>
-    <div class="row"><div class="t"><span><span class="chip">장편</span>투헤븐</span><small>주인공 딸 · 소율 역</small></div><div class="r">상업영화</div></div>
+    <div class="row"><div class="t"><span><span class="chip">농심</span>라면이 떨어지면</span><small>40주년 단편영화 · 주연 아인 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">INDIE</span>kpop: 블루오션</span><small>조연 · 별이 역</small></div></div>
+    <div class="row"><div class="t"><span><span class="chip">장편</span>투헤븐</span><small>주인공 딸 · 소율 역</small></div></div>
   </section>
 
   <!-- STILLS -->
