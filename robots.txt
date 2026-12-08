@@ -1,57 +1,75 @@
 # SW 스튜디오 — robots.txt
 # 도메인 확정: https://sw-web.site
+# /p/ : 초대용 비공개 페이지(개별 프로필 등) — 크롤링·색인 제외
 
 User-agent: *
 Allow: /
+Disallow: /p/
 
 # ── 검색엔진 ─────────────────────────────
 User-agent: Yeti
 Allow: /
+Disallow: /p/
 
 User-agent: Daumoa
 Allow: /
+Disallow: /p/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /p/
 
 User-agent: Googlebot-Image
 Allow: /
+Disallow: /p/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /p/
 
 # ── AI 검색·답변 엔진 (AEO) ──────────────
 User-agent: GPTBot
 Allow: /
+Disallow: /p/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /p/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /p/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /p/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /p/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /p/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /p/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /p/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /p/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /p/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /p/
 
 Sitemap: https://sw-web.site/sitemap.xml
