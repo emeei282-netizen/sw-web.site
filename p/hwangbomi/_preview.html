@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>preview</title>
-<style>body{margin:0;background:#888;display:flex;gap:24px;padding:24px;font-family:sans-serif}
-iframe{border:0;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.4)}</style></head>
+<style>
+body{margin:0;background:#888;padding:16px;font-family:sans-serif}
+.phone{position:relative;display:inline-block;vertical-align:top;width:390px;height:820px;overflow:hidden;background:#fff;margin-right:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.phone iframe{position:absolute;left:0;width:390px;height:3400px;border:0}
+.p1 iframe{top:0}
+.p2 iframe{top:-820px}
+.p3 iframe{top:-1640px}
+</style></head>
 <body>
-<iframe src="./?v=3" width="390" height="844"></iframe>
-<iframe src="./?v=3" width="768" height="844"></iframe>
+<div class="phone p1"><iframe src="./?v=4"></iframe></div>
+<div class="phone p2"><iframe src="./?v=4"></iframe></div>
+<div class="phone p3"><iframe src="./?v=4"></iframe></div>
 </body></html>
